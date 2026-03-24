@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ICANJ – India Christian Assembly, New Jersey</title>
+<link rel="stylesheet" href="style.css"/>
+<style>
+/* ── HERO ── */
+.hero {
+  background:var(--cathedral);
+  min-height:calc(100vh - 106px);
+  display:grid; grid-template-columns:1fr 1fr;
+  position:relative; overflow:hidden;
+}
+.hero-video-bg {
+  position:absolute; inset:0; width:100%; height:100%;
+  pointer-events:none; z-index:0;
+}
+.hero-video-bg iframe {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:177.78vh; min-width:100%;
+  height:56.25vw; min-height:100%;
+  opacity:0.65; filter:grayscale(15%) brightness(0.85);
+  pointer-events:none;
+}
+.hero-video-overlay {
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(105deg,rgba(26,61,92,0.45) 0%,rgba(26,61,92,0.28) 50%,rgba(26,61,92,0.12) 100%);
+}
+.hero-texture { position:absolute; inset:0; pointer-events:none; z-index:2;
+  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.016'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-left {
+  padding:108px 64px 80px 52px;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; z-index:3;
+  border-right:none;
+  animation:heroIn 1s ease both;
+}
+@keyframes heroIn { from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);} }
+.hero-kicker { display:flex; align-items:center; gap:14px; margin-bottom:32px; }
+.hero-kicker-line { width:40px; height:1px; background:var(--blue); }
+.hero-kicker span { font-size:10.5px; font-weight:700; letter-spacing:0.3em; text-transform:uppercase; color:var(--blue); font-family:'Lato',sans-serif; }
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(50px,6.5vw,88px); font-weight:700;
+  color:#fff; line-height:1.05; letter-spacing:-0.02em; margin-bottom:26px;
+}
+.hero h1 em { font-style:italic; color:rgba(255,255,255,0.55); }
+.hero-desc {
+  font-family:'Lato',sans-serif; font-size:16px; font-weight:300;
+  color:rgba(255,255,255,0.48); line-height:1.82; max-width:420px; margin-bottom:48px;
+}
+.hero-ctas { display:flex; gap:16px; flex-wrap:wrap; }
+
+.hero-right {
+  padding:80px 52px 80px 64px;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; z-index:3;
+  animation:heroIn 1s 0.18s ease both;
+}
+.verse-pull {
+  border-left:2px solid rgba(0,173,239,0.4);
+  padding:22px 28px; margin-bottom:44px;
+}
+.verse-pull p {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(18px,2.2vw,26px); font-style:italic;
+  color:rgba(255,255,255,0.58); line-height:1.65; margin-bottom:12px;
+}
+.verse-pull cite {
+  font-family:'Lato',sans-serif; font-size:10.5px; font-weight:700;
+  letter-spacing:0.22em; text-transform:uppercase; color:var(--blue); font-style:normal;
+}
+.service-stack { display:flex; flex-direction:column; gap:1px; }
+.ss-row {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 20px;
+  background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);
+  transition:background 0.22s; cursor:pointer; text-decoration:none;
+}
+.ss-row:hover { background:rgba(0,173,239,0.07); border-color:rgba(0,173,239,0.15); }
+.ss-left { display:flex; align-items:baseline; gap:12px; }
+.ss-day { font-family:'Lato',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.28); min-width:76px; }
+.ss-name { font-family:'Playfair Display',serif; font-size:18px; color:rgba(255,255,255,0.78); }
+.ss-time { font-family:'Lato',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.1em; color:var(--blue); }
+
+/* ── STATS BAND ── */
+.stats-band { background:var(--vesper); }
+.stats-inner {
+  max-width:1240px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border-left:1px solid rgba(255,255,255,0.05);
+}
+.stat-cell { padding:48px 40px; border-right:1px solid rgba(255,255,255,0.05); }
+.stat-num {
+  font-family:'Playfair Display',serif; font-size:56px; font-weight:400;
+  color:#fff; line-height:1; margin-bottom:8px;
+}
+.stat-num em { font-style:italic; color:var(--blue); }
+.stat-label { font-family:'Lato',sans-serif; font-size:10.5px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.3); }
+
+/* ── MISSION STRIP ── */
+.mission-strip {
+  background:var(--white);
+  border-bottom:1px solid var(--border-light);
+}
+.mission-strip-inner {
+  max-width:1240px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1px 1fr;
+  padding:72px 52px;
+}
+.ms-col { padding:0 56px; }
+.ms-col:first-child { padding-left:0; }
+.ms-col:last-child { padding-right:0; }
+.ms-sep { background:var(--border-light); }
+
+/* ── EVENTS PREVIEW ── */
+.events-preview-inner {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:0; border:1px solid var(--border-light); margin-top:44px;
+}
+.ep-event {
+  padding:32px 36px; border-right:1px solid var(--border-light);
+  border-bottom:1px solid var(--border-light);
+  transition:background 0.22s;
+}
+.ep-event:nth-child(2n) { border-right:none; }
+.ep-event:nth-last-child(-n+2) { border-bottom:none; }
+.ep-event:hover { background:var(--cream); }
+.ep-date { font-family:'Lato',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:var(--blue); margin-bottom:8px; }
+.ep-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--ink); margin-bottom:6px; }
+.ep-body { font-family:'Lato',sans-serif; font-size:14px; font-weight:300; color:var(--ash); line-height:1.72; }
+
+/* ── CONNECT LIST ── */
+.connect-split {
+  display:grid; grid-template-columns:320px 1fr; gap:80px; align-items:start;
+}
+.connect-sidebar { position:sticky; top:96px; }
+.connect-list { border-top:1px solid var(--border-light); }
+.connect-row {
+  padding:26px 0; border-bottom:1px solid var(--border-light);
+  display:grid; grid-template-columns:1fr auto;
+  gap:20px; align-items:center; cursor:pointer; transition:padding-left 0.25s;
+  text-decoration:none; color:inherit;
+}
+.connect-row:hover { padding-left:8px; }
+.connect-row:hover .cr-arrow { color:var(--blue); transform:translateX(4px); }
+.cr-title { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+.cr-body { font-family:'Lato',sans-serif; font-size:13.5px; font-weight:300; color:var(--ash); line-height:1.72; }
+.cr-arrow { font-size:28px; color:rgba(42,26,16,0.18); transition:all 0.25s; }
+
+@media (max-width:1024px){
+  .hero { grid-template-columns:1fr; min-height:auto; }
+  .hero-left { padding:72px 16px 36px; }
+  .hero-right { padding:36px 16px 52px; border-top:1px solid rgba(255,255,255,0.05); }
+  .hero-ctas { flex-direction:column; gap:12px; }
+  .hero-ctas .btn { justify-content:center; }
+  .stats-inner { grid-template-columns:repeat(2,1fr); }
+  .stat-cell { padding:32px 20px; }
+  .mission-strip-inner { grid-template-columns:1fr; padding:44px 16px; }
+  .ms-col { padding:24px 0; border-bottom:1px solid var(--border-light); }
+  .ms-col:last-child { border-bottom:none; }
+  .ms-sep { display:none; }
+  .events-preview-inner { grid-template-columns:1fr; }
+  .ep-event { border-right:none; }
+  .ep-event:nth-last-child(-n+2) { border-bottom:1px solid var(--border-light); }
+  .ep-event:last-child { border-bottom:none; }
+  .connect-split { grid-template-columns:1fr; gap:28px; }
+  .connect-sidebar { position:static; }
+}
+@media (max-width:480px){
+  .hero-left { padding:56px 12px 28px; }
+  .hero-right { padding:28px 12px 44px; }
+  .stat-num { font-size:40px; }
+  .stat-cell { padding:24px 14px; }
+}
+</style>
+</head>
+<body>
+<script src="header.js"></script>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-video-bg">
+    <iframe src="https://www.youtube.com/embed/J9h4VWP13VI?autoplay=1&mute=1&loop=1&playlist=J9h4VWP13VI&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&playsinline=1&start=8"
+            frameborder="0" allow="autoplay; encrypted-media" allowfullscreen title="Hero background video"></iframe>
+  </div>
+  <div class="hero-video-overlay"></div>
+  <div class="hero-texture"></div>
+
+  <div class="hero-left">
+    <div class="hero-kicker"><div class="hero-kicker-line"></div><span>Hackensack, New Jersey</span></div>
+    <h1>Where You Are<br/><em>Always Welcome</em></h1>
+    <p class="hero-desc">A congregation rooted in Scripture, devoted to worship, and committed to every soul that walks through our doors.</p>
+    <div class="hero-ctas">
+      <a href="visit.html" class="btn btn-blue btn-arrow">Plan Your Visit</a>
+      <a href="sermons.html" class="btn btn-ghost-light">Watch Sermons</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="verse-pull">
+      <p>"For where two or three are gathered in my name, there am I among them."</p>
+      <cite>Matthew 18 : 20</cite>
+    </div>
+    <div class="service-stack">
+      <a href="visit.html" class="ss-row">
+        <div class="ss-left"><span class="ss-day">Sunday</span><span class="ss-name">Morning Worship</span></div>
+        <span class="ss-time">10:00 AM</span>
+      </a>
+      <a href="visit.html" class="ss-row">
+        <div class="ss-left"><span class="ss-day">Sunday</span><span class="ss-name">Malayalam Service</span></div>
+        <span class="ss-time">12:30 PM</span>
+      </a>
+      <a href="visit.html" class="ss-row">
+        <div class="ss-left"><span class="ss-day">Wednesday</span><span class="ss-name">Bible Study</span></div>
+        <span class="ss-time">7:30 PM</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-cell"><div class="stat-num">25<em>+</em></div><div class="stat-label">Years of Ministry</div></div>
+    <div class="stat-cell"><div class="stat-num">3<em>×</em></div><div class="stat-label">Weekly Services</div></div>
+    <div class="stat-cell"><div class="stat-num">6</div><div class="stat-label">Active Ministries</div></div>
+    <div class="stat-cell"><div class="stat-num"><em>∞</em></div><div class="stat-label">Grace Available</div></div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<div class="mission-strip">
+  <div class="mission-strip-inner">
+    <div class="ms-col">
+      <div class="eyebrow">Our Mission</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:16px;">To glorify God through Word, worship, and community</h2>
+      <p class="section-body">ICANJ exists to proclaim the gospel, make disciples, and serve Hackensack — welcoming every person into a life-transforming relationship with Jesus Christ.</p>
+    </div>
+    <div class="ms-sep"></div>
+    <div class="ms-col">
+      <div class="eyebrow">Lead Pastor</div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:clamp(22px,2.5vw,32px);font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:14px;">Pr Finney Thomas</h3>
+      <p class="section-body" style="margin-bottom:22px;">A multigenerational Indian-American church honouring our heritage while shining as a light in New Jersey and beyond.</p>
+      <a href="about.html" class="btn btn-ghost-dark btn-arrow">About Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<section class="section" style="background:var(--cream);">
+  <div class="container">
+    <div class="eyebrow">Coming Up</div>
+    <h2 class="section-title">Upcoming Events</h2>
+    <div class="events-preview-inner">
+      <div class="ep-event">
+        <div class="ep-date">Apr 18 · 7:00 PM</div>
+        <div class="ep-title">Good Friday Service</div>
+        <p class="ep-body">A sacred evening of prayer, Scripture, and worship at the cross.</p>
+      </div>
+      <div class="ep-event">
+        <div class="ep-date">Apr 20 · 10:00 AM &amp; 12:30 PM</div>
+        <div class="ep-title">Easter Sunday — He Is Risen!</div>
+        <p class="ep-body">Celebrate the resurrection with the full ICANJ family.</p>
+      </div>
+      <div class="ep-event">
+        <div class="ep-date">Jul 9–11 · 9:00 AM – 12:00 PM</div>
+        <div class="ep-title">VBS 2026 — Vacation Bible School</div>
+        <p class="ep-body">Three Spirit-filled days for children ages 4–12. Register now!</p>
+      </div>
+      <div class="ep-event">
+        <div class="ep-date">Jun 15 · After Morning Service</div>
+        <div class="ep-title">Father's Day &amp; Church Picnic</div>
+        <p class="ep-body">Honouring the men of God — then celebrating together outdoors.</p>
+      </div>
+    </div>
+    <div style="margin-top:32px;"><a href="events.html" class="btn btn-dark btn-arrow">View All Events</a></div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="section" style="background:var(--white);">
+  <div class="container">
+    <div class="connect-split">
+      <div class="connect-sidebar">
+        <div class="eyebrow">Get Involved</div>
+        <h2 class="section-title">Connect With Us</h2>
+        <p class="section-body">Every journey begins with a single step. Here is how to take yours at ICANJ.</p>
+      </div>
+      <div class="connect-list">
+        <a href="visit.html" class="connect-row">
+          <div><div class="cr-title">Plan Your Visit</div><p class="cr-body">Service times, directions, children's ministry, and what to expect on Sunday.</p></div>
+          <div class="cr-arrow">→</div>
+        </a>
+        <a href="ministries.html" class="connect-row">
+          <div><div class="cr-title">Join a Ministry</div><p class="cr-body">Children's ministry, youth, worship team, men's and women's fellowships.</p></div>
+          <div class="cr-arrow">→</div>
+        </a>
+        <a href="connect.html" class="connect-row">
+          <div><div class="cr-title">Prayer Request</div><p class="cr-body">Submit a request and our pastoral team will lift you up in prayer.</p></div>
+          <div class="cr-arrow">→</div>
+        </a>
+        <a href="https://icanj.churchcenter.com/giving" target="_blank" class="connect-row">
+          <div><div class="cr-title">Give Online</div><p class="cr-body">Support our ministries, community outreach, and missions.</p></div>
+          <div class="cr-arrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="footer.js"></script>
+</body>
+</html>
